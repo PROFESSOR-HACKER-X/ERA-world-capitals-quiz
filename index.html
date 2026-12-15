@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Capitals Quiz — ERA | CODE X</title>
+<meta name="description" content="Test your geography with a 10-question world capitals quiz. Choose a region, pick a mode, protect your lives and build your streak.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="grid-lines"></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+    </span>
+    <div><strong>ERA <span>|</span> CODE X</strong><small>Educational Series</small></div>
+  </div>
+  <div class="top-pill" id="dataCountPill">— countries</div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">★ Geography Challenge</p>
+    <h1>World Capitals<br><span>Quiz</span></h1>
+    <p class="sub">Ten questions. Four choices. Three lives. How well do you really know the map?</p>
+  </section>
+
+  <!-- SETUP -->
+  <section class="card" id="setupCard">
+    <div class="card-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+      <h2>Set up your round</h2>
+    </div>
+
+    <p class="label">Quiz mode</p>
+    <div class="mode-grid" role="group" aria-label="Quiz mode">
+      <button type="button" class="mode-btn active" id="modeCapital" data-mode="capital">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9l-2 4 2 4H5"/><path d="M4 21h16"/></svg>
+        <strong>Country → Capital</strong><small>We name the country,<br>you pick its capital.</small>
+      </button>
+      <button type="button" class="mode-btn" id="modeCountry" data-mode="country">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <strong>Capital → Country</strong><small>We name the capital,<br>you pick its country.</small>
+      </button>
+    </div>
+
+    <p class="label">Region filter</p>
+    <div class="region-row" id="regionRow" role="group" aria-label="Region filter">
+      <button type="button" class="chip active" data-region="All">All Regions</button>
+      <button type="button" class="chip" data-region="Europe">Europe</button>
+      <button type="button" class="chip" data-region="Asia">Asia</button>
+      <button type="button" class="chip" data-region="Africa">Africa</button>
+      <button type="button" class="chip" data-region="Americas">Americas</button>
+      <button type="button" class="chip" data-region="Oceania">Oceania</button>
+    </div>
+    <p class="pool-note" id="poolNote"></p>
+
+    <div class="rules">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><strong>10</strong><small>Questions</small></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></svg><strong>3</strong><small>Lives</small></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><strong>+Bonus</strong><small>Streak points</small></div>
+    </div>
+
+    <button type="button" class="primary-btn" id="startBtn">
+      Start Quiz
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="best-line" id="bestLine"></p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card hidden" id="quizCard">
+    <div class="stats">
+      <div class="stat"><small>Score</small><strong id="scoreVal">0</strong></div>
+      <div class="stat"><small>Streak</small><strong id="streakVal">★ 0</strong></div>
+      <div class="stat"><small>Lives</small><strong id="livesVal" aria-label="Lives remaining"></strong></div>
+    </div>
+
+    <div class="progress-meta"><span id="questionMeta">Question 1 of 10</span><span id="regionMeta"></span></div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+    <p class="question-label" id="questionLabel">What is the capital of</p>
+    <h2 class="question" id="questionText">—</h2>
+    <p class="question-hint" id="questionHint"></p>
+
+    <div class="options" id="optionsBox"></div>
+    <p class="feedback" id="feedbackText" role="status" aria-live="polite"></p>
+
+    <button type="button" class="primary-btn hidden" id="nextBtn">
+      <span id="nextBtnText">Next Question</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <button type="button" class="ghost-btn" id="quitBtn">Quit round</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card hidden" id="resultCard">
+    <div class="result-badge" id="resultBadge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 3M17 6h3a3 3 0 0 1-3 3"/></svg>
+    </div>
+    <h2 class="result-title" id="resultTitle">Round complete</h2>
+    <p class="result-sub" id="resultSub"></p>
+
+    <div class="result-grid">
+      <div><small>Final score</small><strong id="finalScore">0</strong></div>
+      <div><small>Correct</small><strong id="finalCorrect">0 / 10</strong></div>
+      <div><small>Best streak</small><strong id="finalStreak">★ 0</strong></div>
+      <div><small>Accuracy</small><strong id="finalAccuracy">0%</strong></div>
+    </div>
+
+    <h3 class="review-head">Review your answers</h3>
+    <ol class="review-list" id="reviewList"></ol>
+
+    <button type="button" class="primary-btn" id="againBtn">
+      Play Again
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>
+    </button>
+    <button type="button" class="ghost-btn" id="changeBtn">Change mode or region</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>DEVELOPER : PROFESSOR | PARI</p>
+  <p>TEAM : ERA | FAMILY</p>
+  <a class="channel-btn" href="https://whatsapp.com/channel/0029VbBGjOwHLHQS9vUIIl27" target="_blank" rel="noopener">★ Join WhatsApp Channel</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
